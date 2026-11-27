@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "description": "Defaults for talking to Tally Prime's XML-over-HTTP interface.",
+    "source": "Tally Prime Help > Integration Capabilities > XML Interface (help.tallysolutions.com/integration-capabilities-of-tallyprime); Tally Developer TDL reference",
+    "last_verified": "2026-11-27",
+    "tested_with": "Mock server only - please verify with Tally Prime 4.x / 5.x and Tally.ERP 9 Release 6.6"
+  },
+  "connection": {
+    "host": "127.0.0.1",
+    "_host_note": "127.0.0.1 rather than 'localhost': on Windows 'localhost' tries IPv6 (::1) first and Tally usually listens on IPv4 only, adding ~2 s per request.",
+    "port": 9000,
+    "timeout_seconds": 30,
+    "retries": 3,
+    "backoff_seconds": 0.5,
+    "encoding": "utf-8"
+  },
+  "xml": {
+    "header_version": "1",
+    "export_request": "Export",
+    "import_request": "Import Data",
+    "export_format": "$$SysName:XML",
+    "date_format": "%Y%m%d",
+    "debit_is_negative": true
+  },
+  "fetch": {
+    "Company": ["NAME", "STARTINGFROM", "BOOKSFROM", "GUID"],
+    "Ledger": ["NAME", "PARENT", "OPENINGBALANCE", "CLOSINGBALANCE", "PARTYGSTIN", "LEDSTATENAME", "LEDGSTREGDETAILS.LIST", "LEDMAILINGDETAILS.LIST", "GUID"],
+    "Group": ["NAME", "PARENT", "ISREVENUE", "ISDEEMEDPOSITIVE", "AFFECTSGROSSPROFIT", "GUID"],
+    "StockItem": ["NAME", "PARENT", "BASEUNITS", "OPENINGBALANCE", "OPENINGVALUE", "CLOSINGBALANCE", "CLOSINGVALUE", "GSTAPPLICABLE", "GUID"],
+    "Voucher": ["DATE", "VOUCHERTYPENAME", "VOUCHERNUMBER", "PARTYLEDGERNAME", "NARRATION", "GUID", "ALLLEDGERENTRIES.LIST"],
+    "Bill": ["NAME", "PARENT", "BILLDATE", "BILLDUEDATE", "CLOSINGBALANCE"]
+  },
+  "gst_details": {
+    "write_formats": ["legacy", "prime3"],
+    "_write_formats_note": "create_ledger writes PARTYGSTIN/LEDSTATENAME (legacy) and LEDGSTREGDETAILS.LIST/LEDMAILINGDETAILS.LIST (Tally Prime 3.0+). Remove one if your release rejects it.",
+    "applicable_from": "20170701",
+    "source": "Tally Prime 3.0 release notes (GST registration details moved under LEDGSTREGDETAILS.LIST) - VERIFY with an XML export from your Tally"
+  },
+  "version_formula": "$$SysInfo:Version",
+  "valid_voucher_types": ["Sales", "Purchase", "Payment", "Receipt", "Journal", "Contra", "Credit Note", "Debit Note"]
+}
